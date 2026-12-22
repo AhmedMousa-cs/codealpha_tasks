@@ -1,34 +1,47 @@
+# Iris Flower Classification (Random Forest)
 
-📌 Description: This project demonstrates a complete machine learning pipeline to classify iris flowers into three species — Setosa, Versicolor, and Virginica — using the Random Forest Classifier from scikit-learn.
+A complete scikit-learn pipeline that classifies iris flowers into three
+species — **Setosa**, **Versicolor**, and **Virginica** — using a Random Forest
+classifier.
 
-The Iris dataset is a classic dataset in the field of machine learning and statistics, consisting of 150 samples and 4 numerical features (sepal length, sepal width, petal length, petal width).
+## Files
 
-🔍 Project Objectives: Load and explore the Iris dataset
+```
+Iris_Flower_Classification_RandomForest.ipynb   # notebook with outputs and plots
+requirements.txt
+```
 
-Visualize feature relationships using Seaborn pairplots
+## Dataset
 
-Preprocess and split data into training and testing sets
+The Iris dataset bundled with scikit-learn (`load_iris`): 150 samples, 4
+numerical features (sepal length, sepal width, petal length, petal width), and
+3 balanced species.
 
-Train a Random Forest classifier
+## Pipeline
 
-Evaluate model performance using accuracy score and classification report
+- Loads the dataset into a pandas DataFrame and inspects it (`head`).
+- Visualizes feature relationships with a Seaborn pairplot.
+- Splits the data 70/30 with `random_state=1`.
+- Trains `RandomForestClassifier(random_state=1)`.
+- Reports accuracy and a classification report on the test set.
+- Plots feature importance — petal length and petal width are the strongest
+  predictors.
 
-Analyze and visualize feature importance
+**Result:** test accuracy **95.56%** (`0.9556`). The notebook's outputs and
+plots are preserved.
 
-🧰 Tools & Technologies Used: 🐍 Python
+## Run
 
-📊 Pandas, NumPy
+```bash
+pip install -r requirements.txt
+jupyter lab
+```
 
-🎨 Seaborn, Matplotlib
+Open `Iris_Flower_Classification_RandomForest.ipynb` and run the cells in
+order.
 
-🤖 Scikit-learn (RandomForestClassifier, train_test_split, metrics)
+## Notes
 
-📈 Model Performance: Achieved over 95% accuracy on the test set.
-
-Feature importance plot shows that petal length and petal width are the most influential features in predicting the flower species.
-
-🎯 Key Takeaways: Learned how to implement and evaluate a supervised machine learning classification task.
-
-Gained hands-on experience with data visualization, model training, testing, and feature analysis.
-
-Built a reproducible and interpretable ML workflow suitable for real-world datasets.
+- The notebook file was renamed to a filesystem-friendly name (the previous
+  name had a trailing space before `.ipynb`); the pipeline itself is unchanged.
+- The earlier empty `requirements.txt` now lists the actual dependencies.

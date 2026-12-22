@@ -18,14 +18,20 @@ if not os.path.exists(UPLOAD_FOLDER):
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
-model = load_model('model.h5')
+
+# Model path can be overridden with the MODEL_PATH environment variable.
+model_path = os.environ.get(
+    "MODEL_PATH", os.path.join(os.path.dirname(__file__), "model.h5")
+)
+model = load_model(model_path)
+
 print('Model loaded. Check http://127.0.0.1:5000/')
 
 labels = ['Healthy', 'Powdery', 'Rust']
 
 
 def getResult(image_path):
-    img = load_img(image_path, target_size=(225, 225))  # Changed to 225x225
+    img = load_img(image_path, target_size=(224, 224))  # must match the training input shape
     x = img_to_array(img)
     x = x.astype('float32') / 255.
     x = np.expand_dims(x, axis=0)
